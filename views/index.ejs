@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Products</title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <h1></h1>
+  <a href="/">
+    <h1>Products</h1>
+  </a>
+  <form id="searchForm" method="get" action="/">
+    <input type="text" name="title" placeholder="Search by name">
+    <input type="hidden" id="getPage" name="page" value="1">
+    <button type="button" class="page-btn" data-page="1">1</button>
+    <button type="button" class="page-btn" data-page="2">2</button>
+    <button type="button" class="page-btn" data-page="3">3</button>
+    <button type="button" class="page-btn" data-page="4">4</button>
+    <button type="button" class="page-btn" data-page="5">5</button>
+
+    <select name="sort" id="sortSel">
+      <option value="">unsorted</option>
+      <option value="to_max_price">to expensive</option>
+      <option value="to_min_price">to cheap</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+
+  <br>
+
+  <% products.forEach(prod=> { %>
+    <a href="/product/<%=prod._id %>">
+      <li>
+        <%= prod.title %>, <%= prod.price%> $
+      </li>
+    </a>
+    <% }) %>
+
+      <script src=" /javascripts/index.js"></script>
+</body>
+
+
+</html>
